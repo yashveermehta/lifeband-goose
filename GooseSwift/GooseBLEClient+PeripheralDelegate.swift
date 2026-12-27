@@ -10,11 +10,6 @@ extension GooseBLEClient: CBPeripheralDelegate {
       return
     }
 
-    if characteristic.uuid == commandCharacteristic?.uuid {
-      lifeBandWriteWatchdog?.cancel()
-      lifeBandWriteInFlight = false
-      drainLifeBandWriteQueue()
-    }
     if let error {
       updateConnectionState(error.localizedDescription)
       record(level: .error, source: "ble", title: "gatt.services.failed", body: error.localizedDescription)
@@ -49,11 +44,6 @@ extension GooseBLEClient: CBPeripheralDelegate {
       return
     }
 
-    if characteristic.uuid == commandCharacteristic?.uuid {
-      lifeBandWriteWatchdog?.cancel()
-      lifeBandWriteInFlight = false
-      drainLifeBandWriteQueue()
-    }
     if let error {
       updateConnectionState(error.localizedDescription)
       record(level: .error, source: "ble", title: "gatt.characteristics.failed", body: "\(service.uuid.uuidString) \(error.localizedDescription)")
@@ -239,11 +229,6 @@ extension GooseBLEClient: CBPeripheralDelegate {
     fanOutNotifications: Bool = true
   ) {
     let readValue = standardReadableCharacteristic(characteristic)
-    if characteristic.uuid == commandCharacteristic?.uuid {
-      lifeBandWriteWatchdog?.cancel()
-      lifeBandWriteInFlight = false
-      drainLifeBandWriteQueue()
-    }
     if let error {
       record(
         level: .error,
@@ -355,11 +340,6 @@ extension GooseBLEClient: CBPeripheralDelegate {
       return
     }
 
-    if characteristic.uuid == commandCharacteristic?.uuid {
-      lifeBandWriteWatchdog?.cancel()
-      lifeBandWriteInFlight = false
-      drainLifeBandWriteQueue()
-    }
     if let error {
       record(level: .error, source: "ble", title: "notify.failed", body: "\(characteristic.uuid.uuidString) \(error.localizedDescription)")
     } else {
